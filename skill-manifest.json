@@ -9,9 +9,11 @@
     "machine-learning-engineer.md",
     "model-training-engineer.md",
     "computer-vision-engineer.md",
+    "evaluation-and-benchmarking.md",
+    "inference-optimization-and-serving.md",
     "INDEX.md"
   ],
-  "module_count": 5,
+  "module_count": 7,
   "human_centered_modules": [],
   "note": "Internal modules are reference playbooks, not separate discoverable skills."
 }

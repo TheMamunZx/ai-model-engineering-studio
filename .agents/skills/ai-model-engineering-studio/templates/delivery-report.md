@@ -2,12 +2,17 @@
 
 ## Outcome
 
-## Files and artifacts
+## Gate Status
+- **Gate 1 (Data & Baseline):**
+- **Gate 2 (Compute & Cost):**
+- **Gate 3 (Release & Deployment):**
 
-## Validation performed
+## Files and Artifacts
 
-## Results
+## Validation Performed
 
-## Known limitations
+## Results & Benchmarks
 
-## Required user actions
+## Known Limitations & Unverified Items
+
+## Required User Actions

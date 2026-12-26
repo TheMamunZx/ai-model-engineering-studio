@@ -1,11 +1,15 @@
 project_name: ""
+task_type: "" # e.g., tabular-classification | regression | forecasting | cv-detection | cv-segmentation | ocr | llm-sft | llm-rag | llm-serving
 goal: ""
-target_users: []
-target_platforms: []
-constraints: []
-references: []
-acceptance_criteria: []
-budget_limit: null
+dataset_source: ""
+dataset_license: ""
+pii_or_privacy_constraints: []
+primary_metric: ""
+baseline_metric: null
+target_metric: null
+target_hardware: "" # e.g., 1x RTX 4090 24GB | CPU-only | 2x A100 80GB
+latency_sla_ms: null # e.g., p95 <= 250
+compute_budget: null
 approval_required_for_paid_services: true
 assumptions: []
 risks: []

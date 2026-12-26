@@ -9,7 +9,9 @@ EXPECTED = [
   "neural-network-engineer.md",
   "machine-learning-engineer.md",
   "model-training-engineer.md",
-  "computer-vision-engineer.md"
+  "computer-vision-engineer.md",
+  "evaluation-and-benchmarking.md",
+  "inference-optimization-and-serving.md",
 ]
 BASE = ROOT / ".claude" / "skills" / MASTER
 errors=[]
