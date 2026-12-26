@@ -2,11 +2,13 @@
 
 ![AI Model Engineering Studio](./assets/ai-model-engineering-studio-banner.png)
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-Compatible-8A63D2?style=flat-square)](https://claude.ai/code) [![OpenCode](https://img.shields.io/badge/OpenCode-Compatible-00A67E?style=flat-square)](https://www.opencode.dev/) [![Master Skill](https://img.shields.io/badge/Master_Skill-1-C5D0DC?style=flat-square)](#master-skill-architecture) [![Internal Modules](https://img.shields.io/badge/Internal_Modules-5-9BA8B7?style=flat-square)](#internal-specialist-modules) [![Status](https://img.shields.io/badge/Status-Active-00C853?style=flat-square)](#)
+[![CI](https://github.com/TheMamunZx/ai-model-engineering-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/TheMamunZx/ai-model-engineering-studio/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE) [![Master Skill](https://img.shields.io/badge/Master_Skill-1-C5D0DC?style=flat-square)](#master-skill-architecture) [![Internal Modules](https://img.shields.io/badge/Internal_Modules-7-9BA8B7?style=flat-square)](#internal-specialist-modules)
+
+[![Claude Code](https://img.shields.io/badge/Claude_Code-Compatible-8A63D2?style=flat-square)](https://claude.ai/code) [![OpenCode](https://img.shields.io/badge/OpenCode-Compatible-00A67E?style=flat-square)](https://opencode.ai/) [![Codex](https://img.shields.io/badge/Codex-Compatible-10A37F?style=flat-square)](#installation) [![Antigravity](https://img.shields.io/badge/Antigravity-Compatible-4285F4?style=flat-square)](#installation)
 
 **Coordinated AI model engineering workflows from dataset preparation to production deployment**
 
-[Quick Start](#quick-start) • [Architecture](#master-skill-architecture) • [Workflow](#ai-model-engineering-workflow) • [Installation](#claude-code-installation) • [Documentation](#documentation-and-resources)
+[Quick Start](#quick-start) • [Architecture](#master-skill-architecture) • [3-Gate Contract](#3-gate-checkpoint-contract) • [Installation](#installation) • [Documentation](#documentation-and-resources) • [বাংলা গাইড](README_BN.md) • [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -20,10 +22,10 @@ Unlike application development with pre-trained models, this studio focuses on *
 
 **Key characteristics:**
 - **One master skill** coordinates all specialist modules automatically
-- **Five internal specialist modules** for different model engineering domains
-- **Reproducible workflows** with experiment tracking and versioning
-- **Production-ready guidance** for optimization, serving, and monitoring
-- **Responsible AI** considerations throughout the development cycle
+- **Seven internal specialist modules** covering classical ML, neural architectures, LLMs, training, vision, evaluation, and inference serving
+- **3-Gate Checkpoint Contract** enforces data/baseline, compute/cost, and release/deployment sign-off
+- **Zero-dependency stdlib helper scripts** (`check_env.py`, `estimate_vram.py`) and 5 ML templates
+- **100% mirror parity** between `.claude/skills/` and `.agents/skills/`
 
 ---
 
@@ -32,19 +34,22 @@ Unlike application development with pre-trained models, this studio focuses on *
 | Metric | Value | Description |
 |--------|-------|-------------|
 | **Discoverable Skills** | 1 | `ai-model-engineering-studio` master skill |
-| **Internal Modules** | 5 | Specialist reference playbooks |
-| **Supported Frameworks** | 10+ | PyTorch, TensorFlow, JAX, scikit-learn, and more |
-| **Model Types** | 5+ | Neural networks, LLMs, computer vision, ML, custom architectures |
-| **Deployment Targets** | Multiple | Local, cloud, edge, containerized, serverless |
+| **Internal Modules** | 7 | Specialist reference playbooks under `references/` |
+| **ML Templates** | 5 | `project-brief.yaml`, `experiment-plan.md`, `model-card.md`, `decision-log.md`, `delivery-report.md` |
+| **Helper Scripts** | 2 | Zero-dependency stdlib probes (`check_env.py`, `estimate_vram.py`) |
+| **Mirror Parity** | 100% | Identical files and SHA-256 hashes across `.claude/` and `.agents/` |
+| **External Dependencies** | 0 | Repo validators, tests, and scripts use Python stdlib only |
 
-### Repository Statistics
+### Repository Breakdown
 
 ```
-Total Lines:        ~15,000+
-Skill Files:        1 master + 5 modules
-Templates:          Configuration, training, evaluation
-Scripts:            Validation, setup, utilities
-Documentation:      Comprehensive guides and references
+Discoverable Skill: 1 master skill (ai-model-engineering-studio)
+Internal Modules:   7 specialist playbooks + INDEX.md
+ML Templates:       5 structured workflow templates
+Helper Scripts:     2 zero-dependency stdlib scripts (check_env.py, estimate_vram.py)
+Repo Tooling:       validate_pack.py, new_project.py, tests/test_smoke.py
+Installers:         install-global-unix.sh, install-global-windows.ps1
+Mirror Parity:      100% SHA-256 parity (.claude/ <-> .agents/)
 ```
 
 ---
@@ -92,17 +97,31 @@ The master skill inspects your project, identifies requirements, loads appropria
 
 ## Internal Specialist Modules
 
-The master skill coordinates these five internal specialist reference modules:
+The master skill coordinates these seven internal specialist reference modules (indexed in [references/INDEX.md](.claude/skills/ai-model-engineering-studio/references/INDEX.md)):
 
 | Module | Purpose | Loaded When |
 |--------|---------|-------------|
-| **llm-engineer** | Large language model engineering, training, fine-tuning | LLM development, transformer architectures, text generation |
-| **neural-network-engineer** | Neural network architecture design and implementation | Custom architectures, layer design, network optimization |
-| **machine-learning-engineer** | Classical ML, feature engineering, model selection | Tabular data, ensemble methods, statistical models |
-| **model-training-engineer** | Training loops, optimization, experiment tracking | Training configuration, hyperparameter tuning, reproducibility |
-| **computer-vision-engineer** | Vision models, image/video processing, detection | Image classification, object detection, segmentation |
+| **[llm-engineer](.claude/skills/ai-model-engineering-studio/references/llm-engineer.md)** | SFT/LoRA/QLoRA/DPO/GRPO, quantization, vLLM/`llama.cpp`, structured outputs | LLM adaptation, serving, or application integration |
+| **[machine-learning-engineer](.claude/skills/ai-model-engineering-studio/references/machine-learning-engineer.md)** | Split matrices, leakage audits, imbalanced metrics, calibration, drift monitoring | Tabular data, classical ML, feature pipelines |
+| **[neural-network-engineer](.claude/skills/ai-model-engineering-studio/references/neural-network-engineer.md)** | Tensor shape assertions, 1-batch overfit check, init/norm, gradient/NaN debugging | Custom architectures, layer design, optimization dynamics |
+| **[model-training-engineer](.claude/skills/ai-model-engineering-studio/references/model-training-engineer.md)** | Deterministic seeding, VRAM/batching, `bf16`/`fp16`, DDP/FSDP/DeepSpeed, checkpoint/resume | Training execution, distributed scaling, OOM/NaN recovery |
+| **[computer-vision-engineer](.claude/skills/ai-model-engineering-studio/references/computer-vision-engineer.md)** | mAP/IoU/MOTA/CER metrics, COCO/YOLO/VOC pitfalls, label-safe augs, PII redaction | Classification, detection, segmentation, tracking, OCR |
+| **[evaluation-and-benchmarking](.claude/skills/ai-model-engineering-studio/references/evaluation-and-benchmarking.md)** | Offline/online evals, slice error analysis, LLM judge calibration, regression gates, latency benchmarks | Eval harnesses, golden sets, confidence intervals, SLA benchmarking |
+| **[inference-optimization-and-serving](.claude/skills/ai-model-engineering-studio/references/inference-optimization-and-serving.md)** | Profile-first tuning, quantization, ONNX/TensorRT/`torch.compile`/OpenVINO, serving & rollout | Bottleneck profiling, export, dynamic batching, shadow/canary rollout |
 
 **Important:** These modules are internal references within the master skill's `references/` directory. Users invoke only `ai-model-engineering-studio`—the master skill loads relevant modules automatically based on project needs.
+
+---
+
+## 3-Gate Checkpoint Contract
+
+The master skill's 8-step workflow enforces three explicit gates before committing compute or releasing models:
+
+| Gate | Stage | Required Evidence Before Proceeding |
+|------|-------|-------------------------------------|
+| **Gate 1 — Data & Baseline** | Before writing training pipelines | Task definition, dataset provenance/license, split/leakage audit (`templates/experiment-plan.md`), and baseline metric |
+| **Gate 2 — Compute & Cost** | Before full training runs | Hardware/package report (`scripts/check_env.py`), heuristic VRAM/tier estimate (`scripts/estimate_vram.py`), and approval for any paid GPU/API/cloud spend |
+| **Gate 3 — Release & Deployment** | Before export, packaging, or deployment | Evaluation results, slice failure analysis, latency/memory profile, and completed `templates/model-card.md` |
 
 ---
 
@@ -298,86 +317,79 @@ Performance optimization for production deployment constraints:
 
 ### Prerequisites
 
-- Compatible AI coding agent (Claude Code or OpenCode)
-- Python 3.8+ for model development workflows
+- Compatible AI coding agent (**Claude Code**, **OpenCode**, **Codex**, or **Antigravity**)
+- Python 3.8+ (CI runs Python 3.12; all bundled scripts are stdlib-only)
 - Git for version control and collaboration
+
+### Helper Scripts & Project Scaffolding
+
+```bash
+# Scaffold a new ML project workspace
+python scripts/new_project.py my-ml-project --output ..
+
+# Probe OS, Python, CPU, disk, GPU/VRAM, and installed ML libraries (stdlib only)
+python .claude/skills/ai-model-engineering-studio/scripts/check_env.py --json
+
+# Estimate heuristic VRAM breakdown and minimum GPU tier before training (stdlib only)
+python .claude/skills/ai-model-engineering-studio/scripts/estimate_vram.py --params-b 7 --mode qlora --precision int4 --json
+```
+
+### Validate & Run Smoke Tests
+
+```bash
+python scripts/validate_pack.py
+python -m unittest discover -s tests -v
+```
+
+---
+
+## Installation
+
+### Global Installation (Recommended)
+
+Clone the repository once and run the installer for your platform. Both installers support selecting `claude`, `agents`, or `all` (default: `all`).
+
+**Linux / macOS:**
+```bash
+git clone https://github.com/TheMamunZx/ai-model-engineering-studio.git
+cd ai-model-engineering-studio
+chmod +x install-global-unix.sh
+./install-global-unix.sh --target all      # claude | agents | all
+```
+
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/TheMamunZx/ai-model-engineering-studio.git
+cd ai-model-engineering-studio
+.\install-global-windows.ps1 -Target all   # claude | agents | all
+```
+
+Target directories:
+- `claude` → `~/.claude/skills/ai-model-engineering-studio` (Claude Code)
+- `agents` → `~/.agents/skills/ai-model-engineering-studio` (OpenCode, Codex, Antigravity)
+- `all` → installs to both locations
 
 ### Project-Level Installation
 
-1. **Copy skill to target project:**
-   ```bash
-   cp -r .claude/skills/ai-model-engineering-studio /path/to/your/project/.claude/skills/
-   ```
+Copy the skill folder into your target project so the workflow travels with the repo:
 
-2. **Verify skill is discoverable:**
-   - Check agent's available skills list
-   - Skill should appear as `ai-model-engineering-studio`
+```bash
+# Claude Code (.claude/skills/)
+mkdir -p /path/to/your/project/.claude/skills
+cp -r .claude/skills/ai-model-engineering-studio /path/to/your/project/.claude/skills/
 
-3. **Invoke master skill:**
-   - Claude Code: `/ai-model-engineering-studio`
-   - OpenCode: `@ai-model-engineering-studio`
+# OpenCode / Codex / Antigravity (.agents/skills/)
+mkdir -p /path/to/your/project/.agents/skills
+cp -r .agents/skills/ai-model-engineering-studio /path/to/your/project/.agents/skills/
+```
 
-4. **Provide project requirements:**
-   - Model type and objective
-   - Dataset information and location
-   - Compute constraints and hardware
-   - Target deployment environment
+### Invoking the Master Skill
 
----
+- **Claude Code:** `/ai-model-engineering-studio`
+- **OpenCode:** `@ai-model-engineering-studio`
+- **Codex / Antigravity:** Select or reference `ai-model-engineering-studio` from discovered skills
 
-## Claude Code Installation
-
-For Claude Code desktop app, CLI, or VS Code extension:
-
-1. **Clone repository:**
-   ```bash
-   git clone https://github.com/TheMamunZx/ai-model-engineering-studio.git
-   cd ai-model-engineering-studio
-   ```
-
-2. **Copy to target project:**
-   ```bash
-   cp -r .claude/skills/ai-model-engineering-studio /path/to/your/ml/project/.claude/skills/
-   ```
-
-3. **Invoke from project:**
-   ```
-   /ai-model-engineering-studio
-   ```
-
-4. **Verify skill loaded:**
-   - Master skill should coordinate internal modules automatically
-   - Confirm skill appears in available skills list
-
-**Note:** Skill discovery behavior varies by Claude Code version and configuration. Consult Claude Code documentation for environment-specific setup.
-
----
-
-## OpenCode Installation
-
-For OpenCode agent integration:
-
-1. **Clone repository:**
-   ```bash
-   git clone https://github.com/TheMamunZx/ai-model-engineering-studio.git
-   ```
-
-2. **Add to project skills:**
-   ```bash
-   cp -r .claude/skills/ai-model-engineering-studio /path/to/your/project/.claude/skills/
-   ```
-
-3. **Invoke with @ syntax:**
-   ```
-   @ai-model-engineering-studio
-   ```
-
-4. **Provide model engineering context:**
-   - Describe model type, data, and objectives
-   - Specify constraints and requirements
-   - Master skill loads appropriate modules
-
-Refer to OpenCode documentation for agent-specific skill configuration and discovery patterns.
+**Note:** Skill discovery behavior varies by agent tool version and configuration. Consult your agent's documentation for environment-specific setup.
 
 ---
 
@@ -591,10 +603,19 @@ python scripts/validate_pack.py
 ```
 
 Checks:
-- Master skill file exists and has correct frontmatter
-- All referenced internal modules exist
-- Basic link integrity
-- No accidentally committed secrets
+- Master skill file exists and has valid frontmatter
+- All 7 internal reference playbooks exist with zero phantom handoff references
+- Exact file-list and SHA-256 parity between `.claude/skills/` and `.agents/skills/`
+- Single discoverable skill entry in both `.claude/skills/` and `.agents/skills/`
+- `skill-manifest.json` consistency (`module_count: 7`, `discoverable_skills: 1`, matching module list)
+- Internal markdown link and heading-anchor integrity
+- Basic secret-pattern heuristics
+
+Run the smoke test suite:
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 **Note:** Does not verify framework availability, API credentials, or production deployment readiness.
 
@@ -895,10 +916,13 @@ print(f"Average latency: {latency*1000:.2f} ms")
 
 ### Internal Documentation
 
-- [Master Skill](.claude/skills/ai-model-engineering-studio/SKILL.md) — Entry point and workflow coordination
+- [Master Skill](.claude/skills/ai-model-engineering-studio/SKILL.md) — Entry point, routing table, and 3-Gate Checkpoint Contract
+- [Internal Reference Index](.claude/skills/ai-model-engineering-studio/references/INDEX.md) — All 7 specialist reference playbooks
+- [Consolidation Map](CONSOLIDATION_MAP.md) — Mapping from specialist roles to internal reference files
 - [Agent Operating Guide](AGENTS.md) — Rules for agent behavior
 - [Skill Manifest](skill-manifest.json) — Repository structure and module metadata
-- [Internal Modules](.claude/skills/ai-model-engineering-studio/references/) — Specialist reference playbooks
+- [Changelog](CHANGELOG.md) — Release history
+- [বাংলা গাইড (Bengali Guide)](README_BN.md) — Localized quick reference
 
 ### Framework Documentation
 
@@ -936,9 +960,12 @@ print(f"Average latency: {latency*1000:.2f} ms")
 
 ### Community and Support
 
-- **GitHub Issues:** Report bugs and request features
-- **Discussions:** Share workflows and ask questions
-- **Contributing:** See contribution guidelines before submitting PRs
+- [Contributing Guide](CONTRIBUTING.md) — Workflow, parity rules, and verification commands
+- [Code of Conduct](CODE_OF_CONDUCT.md) — Contributor Covenant v2.1
+- [Security Policy](SECURITY.md) — Private vulnerability reporting and ML/dataset hygiene
+- [License (MIT)](LICENSE) — Copyright (c) 2026 Mamun Mondal
+- **GitHub Issues:** Report bugs and request features via the issue templates
+- **Pull Requests:** Use the PR checklist confirming validation and parity checks
 
 ---
 
@@ -948,6 +975,6 @@ print(f"Average latency: {latency*1000:.2f} ms")
 
 Build, train, and deploy production-ready AI models with reproducible workflows
 
-[⬆ Back to Top](#)
+[⬆ Back to Top](#about-ai-model-engineering-studio)
 
 </div>
